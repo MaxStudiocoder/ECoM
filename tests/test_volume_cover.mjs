@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {coverCandidate,jacketCrop} from '../volume-cover.js';
+const a={hash:'a'},b={hash:'b'};
+const record=(title,asset)=>({title,pages:[{images:asset?[asset]:[]}]});
+assert.equal(coverCandidate({records:[record('第二卷 正文',a)]}),null);
+assert.equal(coverCandidate({records:[record('第二卷 插图',a),record('第二卷 封面',b)]}).asset,b);
+assert.equal(coverCandidate({records:[record('第二卷 插图',a)]}).asset,a);
+assert.deepEqual(jacketCrop('https://www.huanmengacg.com/index.php/book/info/5121',2735,1200),[472,1285]);
+assert.equal(jacketCrop('https://example.test/index.php/book/info/5121',2735,1200),null);
+assert.equal(jacketCrop('https://www.huanmengacg.com/index.php/book/info/5122',2735,1200),null);
+console.log('Volume cover selection and book-specific jacket crop passed.');

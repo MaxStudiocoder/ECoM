@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {groupChapters,selectedChapters,scopeLabel,directoryBoundary} from '../selection.js';
+import {chooseNext} from '../pagination.js';
+const c=(title,n,volume)=>({title,url:'https://example.test/'+n,...(volume?{volume}:{})});
+const chapters=[c('第一卷 序话',1),c('第一卷 一话',2),c('第二卷 序话',3),c('第二卷 二话',4),c('第十六卷 终话',5),c('Epilogue',6,'Volume 17')];
+assert.deepEqual(groupChapters(chapters).map(g=>g.title),['第一卷','第二卷','第十六卷','Volume 17']);
+let selected=new Set([chapters[1].url,chapters[0].url]);
+assert.deepEqual(selectedChapters(chapters,selected),chapters.slice(0,2));
+assert.equal(scopeLabel(chapters,selected),'第一卷');
+selected=new Set([chapters[3].url,chapters[0].url]);
+assert.deepEqual(selectedChapters(chapters,selected),[chapters[0],chapters[3]]);
+assert.equal(scopeLabel(chapters,selected),'选定2章');
+const r={pageNumber:2,pageTotal:2,nextPage:{kind:'url',url:chapters[2].url},nextChapter:null,nextUnknown:null};
+assert.equal(chooseNext(r,chapters[1].url,directoryBoundary(chapters.map(x=>x.url),chapters[1].url),'directory').chapter,chapters[2].url);
+console.log('Volume grouping, subset order, labels, and unselected chapter boundaries passed.');
+
+const {parseRange}=await import('../selection.js');
+assert.deepEqual(parseRange('1-3，5、3',8),[0,1,2,4]);
+for(const invalid of ['0','4-2','9','1,','a'])assert.throws(()=>parseRange(invalid,8));
+console.log('Quick range parsing passed.');

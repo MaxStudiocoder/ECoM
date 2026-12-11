@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {chooseNext,canConfirmEnd} from '../pagination.js';
+const origin='https://example.test/';
+const link=url=>({kind:'url',url:origin+url});
+const base={pageNumber:null,pageTotal:null,nextPage:null,nextChapter:null,nextUnknown:null};
+assert.deepEqual(chooseNext({...base,pageNumber:1,pageTotal:2,nextPage:link('a?page=2'),nextChapter:link('b')},origin+'a',[origin+'b'],'directory').page,link('a?page=2'));
+assert.equal(chooseNext({...base,pageNumber:2,pageTotal:2,nextPage:link('b')},origin+'a?page=2',[origin+'b'],'directory').chapter,origin+'b');
+assert.throws(()=>chooseNext({...base,pageNumber:1,pageTotal:3},origin+'a',[],'directory'),/尚有/);
+assert.throws(()=>chooseNext({...base,nextUnknown:link('unknown')},origin+'a',[],'directory'),/无法判断/);
+assert.throws(()=>chooseNext({...base,nextChapter:link('c')},origin+'a',[origin+'b',origin+'c'],'directory'),/顺序/);
+console.log('Pagination boundary and missing-page guards passed');
+
+const click={kind:'click',index:0};
+assert.equal(chooseNext({...base,pageNumber:1,pageTotal:1,nextPage:click},origin+'b',[],'directory').page,null);
+assert.throws(()=>chooseNext({...base,pageNumber:1,pageTotal:1,nextPage:link('more')},origin+'b',[],'directory'),/冲突/);
+assert.equal(canConfirmEnd('directory',[],1,1,1,{...base,nextPage:click},click),true);
+assert.equal(canConfirmEnd('directory',[origin+'b'],1,1,1,base,click),false);
+assert.equal(canConfirmEnd('directory',[],1,1,1,{...base,pageNumber:1,pageTotal:2},click),false);
+assert.equal(canConfirmEnd('directory',[],1,1,2,base,click),false);
+assert.equal(canConfirmEnd('chain',[],1,1,1,base,click),false);
+console.log('Final-directory boundary requires explicit page counter or user confirmation; known missing pages rejected.');

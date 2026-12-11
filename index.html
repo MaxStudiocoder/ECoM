@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>ECoM Forge</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fb;--surface:#fff;--soft:#f4f7fc;--text:#1c2739;--muted:#65748a;--line:#dce4f0;--accent:#2563eb;--focus:#79a7ff;--shadow:0 4px 22px #233c6e0b}
+@media(prefers-color-scheme:dark){:root{--bg:#141a25;--surface:#1d2635;--soft:#263449;--text:#e8eef9;--muted:#a6b5cb;--line:#35455e;--accent:#3676ed;--focus:#8db7ff;--shadow:none}}
+*{box-sizing:border-box}body{max-width:790px;margin:0 auto;padding:42px 28px 30px;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:#fff;flex:none}.brand-mark{background:transparent;overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}h1{font-size:22px;line-height:1.25;letter-spacing:-.6px;margin:0;font-weight:700}.brand p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.main-card,section{margin:16px 0;padding:22px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.card-head h2{font-size:15px;margin:0;font-weight:650}.muted,small,.count{color:var(--muted)}label{display:block;margin:12px 0 6px;font-weight:550}input,select,button{font:inherit;color:var(--text)}input:not([type=checkbox]),select{width:100%;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:11px 13px}input::placeholder{color:var(--muted);opacity:.8}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;vertical-align:middle;margin:0 8px 0 0}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:550}button:hover:not(:disabled){background:var(--soft)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}button.primary:hover:not(:disabled){filter:brightness(1.08)}button:disabled{opacity:.44;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions .primary{min-width:140px}#professional-toggle{white-space:nowrap;font-size:12px;padding:8px 12px}#professional-toggle[aria-pressed=true]{background:var(--soft);border-color:var(--focus);color:var(--text)}#advanced{margin-top:16px;padding:16px 0 0;border-top:1px solid var(--line)}#advanced h2{font-size:14px;margin:0 0 8px}#advanced button{margin-top:12px}.row{display:flex;gap:12px}.row>div{flex:1;min-width:0}#chapter-groups{max-height:420px;overflow:auto;margin:10px 0 12px}#selection label{display:inline;font-weight:400;cursor:pointer}#selection summary{padding:10px 4px;cursor:pointer}#selection details{border-top:1px solid var(--line)}.chapter-item{padding:4px 0 4px 25px}.count{font-size:12px}#selection button{padding:6px 11px;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;font:inherit;max-height:240px;overflow:auto}progress{display:block;width:100%;height:8px;accent-color:var(--accent)}[hidden]{display:none!important}footer{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;margin-top:20px}#image-import-panel button,#end-confirm-panel button,#native-epub-panel button{margin:6px 5px 0 0}@media(max-width:520px){body{padding:24px 15px}.main-card,section{padding:16px}.row{display:block}h1{font-size:18px}.brand-mark{width:36px;height:36px}.brand p{font-size:11px}header{gap:8px}}
+#preview-panel .card-head{margin-bottom:6px}.preview-nav{display:flex;align-items:center;gap:10px}.preview-nav button{width:34px;height:34px;padding:0;font-size:18px}.preview-count{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}#preview-caption{margin:0 0 12px;color:var(--muted);overflow-wrap:anywhere}.preview-stage{background:var(--soft);padding:16px;border:1px solid var(--line);border-radius:12px}.preview-paper{max-width:480px;margin:auto;padding:25px 25px 32px;min-height:240px;max-height:620px;overflow:auto;overflow-wrap:anywhere;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);font:16px/1.9 Georgia,"Songti SC","Noto Serif CJK SC",serif}.preview-paper p{margin:0 0 1em}.preview-paper h1,.preview-paper h2,.preview-paper h3{font:600 19px/1.5 system-ui;margin:0 0 .8em}.preview-paper img{display:block;max-width:100%;height:auto;margin:10px auto}.preview-paper figure{margin:0}.preview-paper figcaption,.preview-note{font:12px/1.6 system-ui;color:var(--muted)}.preview-paper pre{white-space:pre-wrap}.preview-paper table{max-width:100%;font-size:13px}@media(max-width:520px){.preview-stage{padding:8px}.preview-paper{padding:16px}}
+.quick-select{display:flex;gap:8px;align-items:center;margin:10px 0}.quick-select select{width:124px;flex:none;font-size:13px}.quick-select input{flex:1;min-width:0;font-size:13px}.quick-select button{flex:none;white-space:nowrap;align-self:stretch}.selection-actions{display:flex;gap:8px}#export-cached{font-size:12px;padding:7px 12px}@media(max-width:420px){.quick-select select{width:100px}}
+.debug-settings{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.debug-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:5px 12px}.debug-grid label{font-size:13px;margin:4px 0}.debug-settings button{margin-right:8px}#debug-status{display:block;margin-top:6px}</style></head><body>
+<header><div class="brand"><div class="brand-mark" aria-hidden="true"><img src="icons/icon-128.png" alt=""></div><div><h1>ECoM Forge</h1><p>EPUB Crawler of Miniux · 网页电子书构建</p></div></div><button id="professional-toggle" type="button" aria-pressed="false" aria-controls="advanced">专业模式</button></header>
+<div class="main-card">
+<div class="card-head"><h2>书籍网址</h2><small>自动识别</small></div><label for="url" hidden>书籍网址</label><input id="url" type="url" placeholder="粘贴书籍网址">
+<div class="actions"><button id="inspect">识别目录</button><button id="start" class="primary">开始导出</button><button id="pause" disabled hidden>暂停</button><button id="return-directory" type="button" hidden>返回目录</button></div>
+<div id="advanced" hidden><h2>专业设置</h2>
+<label for="mode">读取方式</label><select id="mode"><option value="directory">自动识别（推荐）</option><option value="chain">普通网页 · 从首章开始</option><option value="reader">动态阅读器 · 小说</option><option value="comic">动态阅读器 · 漫画</option></select>
+<label for="toc">目录 CSS 选择器</label><input id="toc" placeholder="留空自动识别">
+<div class="row"><div><label for="content">正文 CSS 选择器</label><input id="content" placeholder="自动识别"></div><div><label for="title">标题 CSS 选择器</label><input id="title" placeholder="自动识别"></div></div>
+<label><input type="checkbox" id="clean-promotions" checked>清理重复推广文字</label>
+<label><input type="checkbox" id="split-volumes" checked>按卷导出（多卷 ZIP）</label>
+<button id="reset">清除当前范围缓存</button><div class="debug-settings"><h2>调试日志</h2><small>本地记录最近 2000 条事件。网址不含查询参数；路径可能包含书籍标识，分享前请检查。</small><div class="debug-grid"><label><input id="debug-navigation" type="checkbox" checked>页面跳转</label><label><input id="debug-directory" type="checkbox" checked>目录识别</label><label><input id="debug-image" type="checkbox" checked>图片加载</label><label><input id="debug-pagination" type="checkbox" checked>分页</label><label><input id="debug-cache" type="checkbox" checked>缓存</label><label><input id="debug-export" type="checkbox" checked>导出</label><label><input id="debug-error" type="checkbox" checked>错误</label></div><button id="debug-save" type="button">导出日志 JSON</button><button id="debug-clear" type="button">清空日志</button><small id="debug-status" role="status"></small></div></div>
+</div>
+<button id="image-permission" hidden>允许保存网页</button>
+<section id="image-import-panel" hidden>
+  <strong>插图恢复</strong>
+  <pre id="image-import-message"></pre>
+  <input id="image-files" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" multiple>
+  <div class="actions"><button id="image-retry" type="button">自动重试</button><button id="image-cancel" type="button">保留进度并停止</button></div><small>60 秒未处理将停止等待，已完成内容不会丢失。</small>
+</section>
+<section id="end-confirm-panel" hidden>
+<strong>确认最后一章已结束</strong>
+<p>最后一章已缓存，下一页按钮没有改变正文。如果原阅读页确实已到末页（例如网站提示没有下一章），可以确认完成。若还有内容，请不要确认。</p>
+<button id="end-view" type="button">查看原阅读页</button>
+<button id="end-confirm" type="button">确认已到末页，生成文件</button>
+<button id="end-cancel" type="button">暂不确认，保留进度</button>
+</section>
+<section id="native-epub-panel" hidden>
+<strong>阅读器</strong><p class="muted" id="native-epub-message">用于已打开的动态阅读器。</p>
+<label for="reader-name">书名及卷名</label><input id="reader-name" placeholder="用于区分缓存">
+<input id="reader-comic" type="checkbox" hidden>
+<button id="reader-export" type="button">仅导出已有缓存</button>
+</section>
+<section id="selection" hidden>
+<div class="card-head"><h2 id="selection-title">选择导出范围</h2><span id="selection-count" class="count"></span></div>
+<div class="quick-select"><select id="quick-unit" aria-label="快速选择单位"><option value="volume">按卷</option><option value="chapter">按目录序号</option></select><input id="quick-range" placeholder="1-5,8" aria-label="快速选择范围"><button id="quick-apply" type="button">选择</button></div><div class="selection-actions"><button id="select-all" type="button">全选</button><button id="select-none" type="button">清空选择</button></div>
+<div id="chapter-groups"></div>
+<small>勾选整卷可选择该卷全部章节；展开后也可逐章勾选。按原目录顺序导出。</small>
+</section>
+<div class="main-card"><div class="card-head"><h2>导出进度</h2><button id="export-cached" type="button">导出已缓存</button></div><pre id="status" aria-live="polite">输入网址后识别目录，选择范围并开始导出。</pre><progress id="progress" value="0" max="1"></progress></div>
+<section id="preview-panel" hidden><div class="card-head"><h2>阅读预览</h2><div class="preview-nav"><button id="preview-prev" type="button" aria-label="上一页" disabled>‹</button><span id="preview-count" class="preview-count">0 / 0</span><button id="preview-next" type="button" aria-label="下一页" disabled>›</button></div></div><p id="preview-caption"></p><div class="preview-stage"><article id="preview-paper" class="preview-paper"></article></div><small>取自实际抓取的前 3 个网页片段；电子书阅读器会重新排版分页。</small></section>
+<footer><span>进度自动保存在本地</span><span>v0.1.27</span></footer>
+<script type="module" src="app.js"></script></body></html>

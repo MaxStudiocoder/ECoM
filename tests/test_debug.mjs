@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+const memory=new Map();
+globalThis.localStorage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)};
+const {logEvent,exportLog,clearLog,safeUrl,errorKind}=await import('../debug.js');
+logEvent('image','saved',{source:'https://example.test/image.jpg?secret=abc#fragment',bytes:42,body:'PRIVATE BODY',cookie:'PRIVATE COOKIE'});
+logEvent('navigation','open',{url:'https://example.test/book'});
+const log=exportLog(['image']);
+assert.equal(log.events.length,1);
+assert.equal(log.events[0].source,'https://example.test/image.jpg');
+assert.equal(log.events[0].bytes,42);
+assert.ok(!JSON.stringify(log).includes('PRIVATE'));
+assert.ok(!JSON.stringify(log).includes('secret='));
+assert.equal(errorKind('正文图片尚未加载或仍为占位图'),'image-loading');
+assert.equal(safeUrl('data:image/jpeg;base64,abc'),'');
+clearLog();assert.equal(exportLog().events.length,0);
+console.log('Debug: filtered export, URL sanitization, private field exclusion, clear passed.');
